@@ -5,7 +5,7 @@ import Testing
 enum `Loader.Section.Name Tests` {}
 
 extension `Loader.Section.Name Tests` {
-    @Suite struct Tests {
+    @Suite struct Unit {
 
         @Test func `equal content from distinct literals compares equal and hashes equal`() {
 
@@ -15,8 +15,8 @@ extension `Loader.Section.Name Tests` {
                 pe: ".sw5test$B"
             )
 
-            #expect(reconstructed == .swiftTestContent)
-            #expect(reconstructed.hashValue == Loader.Section.Name.swiftTestContent.hashValue)
+            #expect(reconstructed == .swift.tests)
+            #expect(reconstructed.hashValue == Loader.Section.Name.swift.tests.hashValue)
         }
 
         @Test func `equal content across storage representations compares equal and hashes equal`() {
@@ -34,7 +34,7 @@ extension `Loader.Section.Name Tests` {
             let b = Loader.Section.Name(elf: "swift5_type_metadata")
 
             #expect(a != b)
-            #expect(Loader.Section.Name.swiftTestContent != .swiftTypeMetadata)
+            #expect(Loader.Section.Name.swift.tests != .swift.types)
         }
 
         @Test func `defined and undefined identifiers compare unequal`() {
@@ -44,7 +44,7 @@ extension `Loader.Section.Name Tests` {
             let elfOnly = Loader.Section.Name(elf: "swift5_tests")
 
             #expect(machOOnly != elfOnly)
-            #expect(Loader.Section.Name.swiftTestContent != .swiftTestContentFallback)
+            #expect(Loader.Section.Name.swift.tests != .swift.fallbackTests)
         }
     }
 }

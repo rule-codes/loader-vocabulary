@@ -28,24 +28,19 @@ extension Loader.Section {
 
 extension Loader.Section.Name {
 
+    @available(*, deprecated, message: "rewrite: swift.tests")
     public static var swiftTestContent: Self {
-        Self(
-            machO: (segment: "__DATA_CONST", section: "__swift5_tests"),
-            elf: "swift5_tests",
-            pe: ".sw5test$B"
-        )
+        swift.tests
     }
 
+    @available(*, deprecated, message: "rewrite: swift.fallbackTests")
     public static var swiftTestContentFallback: Self {
-        Self(machO: (segment: "__DATA", section: "__swift5_tests"))
+        swift.fallbackTests
     }
 
+    @available(*, deprecated, message: "rewrite: swift.types")
     public static var swiftTypeMetadata: Self {
-        Self(
-            machO: (segment: "__TEXT", section: "__swift5_types"),
-            elf: "swift5_type_metadata",
-            pe: ".sw5tymd"
-        )
+        swift.types
     }
 }
 

@@ -6,12 +6,12 @@ extension Loader.Section {
     @safe
     public struct Bounds: Sendable {
 
+        // SAFETY: a `let` set once by the initializer and never mutated; it points into a loaded image that stays mapped while the image is loaded.
         @unsafe
-
         nonisolated(unsafe) public let imageAddress: UnsafeRawPointer?
 
+        // SAFETY: a `let` set once by the initializer and never mutated; it points into a loaded image that stays mapped while the image is loaded.
         @unsafe
-
         nonisolated(unsafe) public let buffer: UnsafeRawBufferPointer
 
         @inlinable
@@ -43,7 +43,8 @@ extension Loader.Section.Bounds {
     }
 
     @inlinable
-    public borrowing func withBytes<R, E: Swift::Error>(
+    public borrowing func withSpan<R, E: Swift::Error>(
+        of element: UInt8.Type,
         _ body: (Swift::Span<UInt8>) throws(E) -> R
     ) throws(E) -> R {
         guard let baseAddress = unsafe buffer.baseAddress else {
@@ -53,5 +54,13 @@ extension Loader.Section.Bounds {
         let pointer = unsafe baseAddress.assumingMemoryBound(to: UInt8.self)
         let span = unsafe Span(_unsafeStart: pointer, count: buffer.count)
         return try body(span)
+    }
+
+    @available(*, deprecated, message: "rewrite: withSpan(of: UInt8.self, $0)")
+    @inlinable
+    public borrowing func withBytes<R, E: Swift::Error>(
+        _ body: (Swift::Span<UInt8>) throws(E) -> R
+    ) throws(E) -> R {
+        try withSpan(of: UInt8.self, body)
     }
 }

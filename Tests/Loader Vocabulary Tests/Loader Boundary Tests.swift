@@ -30,7 +30,7 @@ extension `Loader Boundary Tests` {
         func `empty section bounds expose no bytes`() {
             let bounds = unsafe Loader.Section.Bounds(imageAddress: nil, buffer: UnsafeRawBufferPointer(start: nil, count: 0))
 
-            #expect(bounds.withBytes { $0.count } == 0)
+            #expect(bounds.withSpan(of: UInt8.self) { $0.count } == 0)
             #expect(bounds.withSpan { $0.byteCount } == 0)
         }
 
@@ -40,7 +40,7 @@ extension `Loader Boundary Tests` {
             bytes.withUnsafeBytes { buffer in
                 let bounds = unsafe Loader.Section.Bounds(imageAddress: nil, buffer: buffer)
 
-                #expect(bounds.withBytes { span in (0..<span.count).map { span[$0] } } == bytes)
+                #expect(bounds.withSpan(of: UInt8.self) { span in (0..<span.count).map { span[$0] } } == bytes)
                 #expect(bounds.withSpan { $0.byteCount } == 4)
             }
         }
@@ -51,7 +51,7 @@ extension `Loader Boundary Tests` {
 
             #expect(empty == Loader.Section.Name())
             #expect(empty.hashValue == Loader.Section.Name().hashValue)
-            #expect(empty != .swiftTestContentFallback)
+            #expect(empty != .swift.fallbackTests)
         }
     }
 }
