@@ -28,24 +28,6 @@ extension Loader.Section {
 
 extension Loader.Section.Name {
 
-    @available(*, deprecated, message: "rewrite: swift.tests")
-    public static var swiftTestContent: Self {
-        swift.tests
-    }
-
-    @available(*, deprecated, message: "rewrite: swift.fallbackTests")
-    public static var swiftTestContentFallback: Self {
-        swift.fallbackTests
-    }
-
-    @available(*, deprecated, message: "rewrite: swift.types")
-    public static var swiftTypeMetadata: Self {
-        swift.types
-    }
-}
-
-extension Loader.Section.Name {
-
     @inlinable
     public var machO: (segment: StaticString, section: StaticString)? {
         _machO
