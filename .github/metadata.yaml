@@ -1,8 +1,0 @@
-description: "Typed vocabulary for dynamic-loader handles, symbol scopes, and bounds-checked section byte access in Swift."
-topics:
-  - molecules
-  - loader
-homepage: "https://rule.codes"
-readme:
-  family: E
-class: atom
