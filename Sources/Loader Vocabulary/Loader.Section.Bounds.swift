@@ -8,19 +8,25 @@ extension Loader.Section {
 
         // SAFETY: a `let` set once by the initializer and never mutated; it points into a loaded image that stays mapped while the image is loaded.
         @unsafe
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the bounds of a loaded section are an address range; the span accessors give the safe form.
         nonisolated(unsafe) public let imageAddress: UnsafeRawPointer?
 
         // SAFETY: a `let` set once by the initializer and never mutated; it points into a loaded image that stays mapped while the image is loaded.
         @unsafe
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the bounds of a loaded section are an address range; the span accessors give the safe form.
         nonisolated(unsafe) public let buffer: UnsafeRawBufferPointer
 
         @inlinable
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the bounds of a loaded section are an address range; the span accessors give the safe form.
         public init(
             imageAddress: UnsafeRawPointer?,
             buffer: UnsafeRawBufferPointer
         ) {
-            unsafe (self.imageAddress = imageAddress)
-            unsafe (self.buffer = buffer)
+            unsafe self.imageAddress = imageAddress
+            unsafe self.buffer = buffer
         }
     }
 }

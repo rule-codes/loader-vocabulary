@@ -8,11 +8,15 @@ extension Loader.Library {
     public struct Handle: @unchecked Sendable, Equatable {
 
         @unsafe
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the raw handle returned by dlopen or LoadLibrary is the value this type wraps.
         public let rawValue: UnsafeMutableRawPointer
 
         @inlinable
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the raw handle returned by dlopen or LoadLibrary is the value this type wraps.
         public init(rawValue: UnsafeMutableRawPointer) {
-            unsafe (self.rawValue = rawValue)
+            unsafe self.rawValue = rawValue
         }
     }
 }
